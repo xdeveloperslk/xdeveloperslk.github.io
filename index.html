@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2.3.3-step" />
+  <link rel="stylesheet" href="styles.css?v=2.4.0-carousel" />
 </head>
 <body>
   <!-- Subtle December Snowfall Canvas -->
@@ -221,47 +221,47 @@
     </div>
   </section>
 
-  <!-- Sticky Scroll-Driven Phone Showcase (Real Screenshots) -->
+  <!-- Interactive Real App Phone Showcase -->
   <section id="screenshots" class="showcase-section">
     <div class="container">
       <div class="section-head">
         <div class="eyebrow">Inside MusicX</div>
         <h2>Designed to feel effortless.</h2>
-        <p>Scroll down to move through real MusicX screens inside the phone frame.</p>
+        <p>Swipe, click the steps, or use arrows to browse every real MusicX screen.</p>
       </div>
 
-      <div class="showcase-track" id="showcaseTrack">
-        <div class="showcase-sticky">
-          <div class="showcase-grid">
-            <div class="showcase-phone-wrap">
-              <div class="phone-frame showcase-phone">
-                <div class="phone-screen showcase-screen">
-                  <img class="showcase-img active" src="assets/screenshots/01-home.jpg" alt="Home & Personalized Mix" />
-                  <img class="showcase-img" src="assets/screenshots/02-now-playing.jpg" alt="Now Playing" />
-                  <img class="showcase-img" src="assets/screenshots/03-up-next.jpg" alt="Up Next Radio Queue" />
-                  <img class="showcase-img" src="assets/screenshots/04-search-history.jpg" alt="Recent Searches" />
-                  <img class="showcase-img" src="assets/screenshots/05-settings.jpg" alt="Liquid Glass Settings" />
-                  <img class="showcase-img" src="assets/screenshots/06-dynamic-island.jpg" alt="Dynamic Island Live Capsule" />
-                  <img class="showcase-img" src="assets/screenshots/07-lyrics.jpg" alt="Synced Karaoke Lyrics" />
-                </div>
+      <div class="showcase-grid">
+        <div class="showcase-phone-wrap">
+          <div class="showcase-phone-row">
+            <button type="button" class="sc-arrow" id="scPrev" aria-label="Previous screen">&#8249;</button>
+            <div class="phone-frame showcase-phone" id="scPhone">
+              <div class="phone-screen showcase-screen">
+                <img class="showcase-img active" src="assets/screenshots/01-home.jpg" alt="Home & Personalized Mix" />
+                <img class="showcase-img" src="assets/screenshots/02-now-playing.jpg" alt="Now Playing" />
+                <img class="showcase-img" src="assets/screenshots/03-up-next.jpg" alt="Up Next Radio Queue" />
+                <img class="showcase-img" src="assets/screenshots/04-search-history.jpg" alt="Recent Searches" />
+                <img class="showcase-img" src="assets/screenshots/05-settings.jpg" alt="Liquid Glass Settings" />
+                <img class="showcase-img" src="assets/screenshots/06-dynamic-island.jpg" alt="Dynamic Island Live Capsule" />
+                <img class="showcase-img" src="assets/screenshots/07-lyrics.jpg" alt="Synced Karaoke Lyrics" />
               </div>
-              <div class="showcase-dots" id="showcaseDots" aria-hidden="true"></div>
             </div>
+            <button type="button" class="sc-arrow" id="scNext" aria-label="Next screen">&#8250;</button>
+          </div>
+          <div class="showcase-dots" id="showcaseDots" aria-hidden="true"></div>
+        </div>
 
-            <div class="showcase-caption-col">
-              <div class="showcase-counter" id="showcaseCounter">01 / 07</div>
-              <h3 class="showcase-title" id="showcaseTitle">Home &amp; Personalized Mix</h3>
-              <p class="showcase-desc" id="showcaseDesc">Your daily mix, charts, and mood-based recommendations rendered in crisp Liquid Glass.</p>
-              <div class="showcase-steps" id="showcaseSteps">
-                <div class="showcase-step active" data-index="0"><span>01</span>Home</div>
-                <div class="showcase-step" data-index="1"><span>02</span>Now Playing</div>
-                <div class="showcase-step" data-index="2"><span>03</span>Up Next Radio</div>
-                <div class="showcase-step" data-index="3"><span>04</span>Recent Searches</div>
-                <div class="showcase-step" data-index="4"><span>05</span>Settings</div>
-                <div class="showcase-step" data-index="5"><span>06</span>Dynamic Island</div>
-                <div class="showcase-step" data-index="6"><span>07</span>Karaoke Lyrics</div>
-              </div>
-            </div>
+        <div class="showcase-caption-col">
+          <div class="showcase-counter" id="showcaseCounter">01 / 07</div>
+          <h3 class="showcase-title" id="showcaseTitle">Home &amp; Personalized Mix</h3>
+          <p class="showcase-desc" id="showcaseDesc">Your daily mix, charts, and mood-based recommendations rendered in crisp Liquid Glass.</p>
+          <div class="showcase-steps" id="showcaseSteps">
+            <button type="button" class="showcase-step active" data-index="0"><span>01</span>Home</button>
+            <button type="button" class="showcase-step" data-index="1"><span>02</span>Now Playing</button>
+            <button type="button" class="showcase-step" data-index="2"><span>03</span>Up Next Radio</button>
+            <button type="button" class="showcase-step" data-index="3"><span>04</span>Recent Searches</button>
+            <button type="button" class="showcase-step" data-index="4"><span>05</span>Settings</button>
+            <button type="button" class="showcase-step" data-index="5"><span>06</span>Dynamic Island</button>
+            <button type="button" class="showcase-step" data-index="6"><span>07</span>Karaoke Lyrics</button>
           </div>
         </div>
       </div>
@@ -418,6 +418,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=2.3.3-step"></script>
+  <script src="script.js?v=2.4.0-carousel"></script>
 </body>
 </html>

@@ -3,14 +3,16 @@ document.addEventListener("DOMContentLoaded", () => {
   document.documentElement.removeAttribute("data-theme");
   localStorage.removeItem("musicx_web_theme");
 
-  // 1. Sticky Scroll-Driven Phone Showcase (Real Screenshots)
-  const showcaseTrack = document.getElementById("showcaseTrack");
+  // 1. Crisp Interactive Phone Screenshot Carousel (Arrows + Steps + Dots + Touch Swipe)
   const showcaseImgs = document.querySelectorAll(".showcase-img");
   const showcaseSteps = document.querySelectorAll(".showcase-step");
   const showcaseDotsWrap = document.getElementById("showcaseDots");
   const showcaseCounter = document.getElementById("showcaseCounter");
   const showcaseTitle = document.getElementById("showcaseTitle");
   const showcaseDesc = document.getElementById("showcaseDesc");
+  const scPrev = document.getElementById("scPrev");
+  const scNext = document.getElementById("scNext");
+  const scPhone = document.getElementById("scPhone");
 
   const showcaseMeta = [
     { title: "Home & Personalized Mix", desc: "Your daily mix, charts, and mood-based recommendations rendered in crisp Liquid Glass." },
@@ -22,97 +24,48 @@ document.addEventListener("DOMContentLoaded", () => {
     { title: "Synced Karaoke Lyrics", desc: "100ms beat-synced karaoke font glow with Sinhala & international lyrics." },
   ];
 
+  let activeSlide = 0;
+
   if (showcaseDotsWrap && showcaseImgs.length) {
     showcaseDotsWrap.innerHTML = "";
-    showcaseImgs.forEach(() => {
+    showcaseImgs.forEach((_, idx) => {
       const d = document.createElement("span");
       d.className = "showcase-dot";
+      d.addEventListener("click", () => setShowcaseSlide(idx));
       showcaseDotsWrap.appendChild(d);
     });
   }
   const showcaseDots = document.querySelectorAll(".showcase-dot");
-  let activeSlide = -1;
 
   function setShowcaseSlide(idx) {
-    if (idx === activeSlide || !showcaseImgs.length) return;
-    activeSlide = idx;
-    showcaseImgs.forEach((img, i) => img.classList.toggle("active", i === idx));
-    showcaseSteps.forEach((st, i) => st.classList.toggle("active", i === idx));
-    showcaseDots.forEach((dot, i) => dot.classList.toggle("active", i === idx));
-    if (showcaseCounter) showcaseCounter.textContent = `0${idx + 1} / 0${showcaseImgs.length}`;
-    if (showcaseTitle && showcaseMeta[idx]) showcaseTitle.textContent = showcaseMeta[idx].title;
-    if (showcaseDesc && showcaseMeta[idx]) showcaseDesc.textContent = showcaseMeta[idx].desc;
+    if (!showcaseImgs.length) return;
+    activeSlide = (idx + showcaseImgs.length) % showcaseImgs.length;
+    showcaseImgs.forEach((img, i) => img.classList.toggle("active", i === activeSlide));
+    showcaseSteps.forEach((st, i) => st.classList.toggle("active", i === activeSlide));
+    showcaseDots.forEach((dot, i) => dot.classList.toggle("active", i === activeSlide));
+    if (showcaseCounter) showcaseCounter.textContent = `0${activeSlide + 1} / 0${showcaseImgs.length}`;
+    if (showcaseTitle && showcaseMeta[activeSlide]) showcaseTitle.textContent = showcaseMeta[activeSlide].title;
+    if (showcaseDesc && showcaseMeta[activeSlide]) showcaseDesc.textContent = showcaseMeta[activeSlide].desc;
   }
 
-  let targetProgress = 0;
-  let smoothProgress = 0;
-  let currentStepSlide = 0;
-  let stepLocked = false;
-  let showcaseRaf = null;
+  showcaseSteps.forEach((st) => {
+    st.addEventListener("click", () => setShowcaseSlide(Number(st.getAttribute("data-index"))));
+  });
+  if (scPrev) scPrev.addEventListener("click", () => setShowcaseSlide(activeSlide - 1));
+  if (scNext) scNext.addEventListener("click", () => setShowcaseSlide(activeSlide + 1));
 
-  function renderShowcaseFrame() {
-    if (!showcaseTrack || !showcaseImgs.length) return;
-    const totalSlides = showcaseImgs.length;
-    const maxSlide = totalSlides - 1;
-
-    // Gentle, calm inertia interpolation (one smooth slide at a time)
-    smoothProgress += (targetProgress - smoothProgress) * 0.11;
-    if (Math.abs(targetProgress - smoothProgress) < 0.0005) {
-      smoothProgress = targetProgress;
-    }
-
-    const virtualIndex = smoothProgress * maxSlide;
-    const nearestIdx = Math.round(virtualIndex);
-    setShowcaseSlide(nearestIdx);
-
-    showcaseImgs.forEach((img, i) => {
-      const delta = i - virtualIndex;
-      const clamped = Math.max(-1.2, Math.min(1.2, delta));
-      const translateY = clamped * 100;
-      const scale = 1 - Math.min(Math.abs(clamped), 1) * 0.05;
-      const opacity = Math.max(0, 1 - Math.abs(clamped) * 1.15);
-      img.style.transform = `translate3d(0, ${translateY.toFixed(2)}%, 0) scale(${scale.toFixed(3)})`;
-      img.style.opacity = opacity.toFixed(3);
-      img.style.zIndex = String(10 - Math.round(Math.abs(clamped) * 5));
-    });
-
-    if (Math.abs(targetProgress - smoothProgress) >= 0.0005) {
-      showcaseRaf = requestAnimationFrame(renderShowcaseFrame);
-    } else {
-      showcaseRaf = null;
-    }
-  }
-
-  function updateShowcaseOnScroll() {
-    if (!showcaseTrack || !showcaseImgs.length) return;
-    const rect = showcaseTrack.getBoundingClientRect();
-    const scrollable = showcaseTrack.offsetHeight - window.innerHeight;
-    if (scrollable <= 0) return;
-
-    const rawProgress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
-    const maxSlide = showcaseImgs.length - 1;
-    const desiredSlide = Math.round(rawProgress * maxSlide);
-
-    if (desiredSlide !== currentStepSlide && !stepLocked) {
-      // Advance strictly by 1 slide at a time, regardless of scroll speed
-      currentStepSlide += desiredSlide > currentStepSlide ? 1 : -1;
-      targetProgress = currentStepSlide / maxSlide;
-      stepLocked = true;
-      setTimeout(() => {
-        stepLocked = false;
-      }, 480);
-      if (!showcaseRaf) {
-        showcaseRaf = requestAnimationFrame(renderShowcaseFrame);
+  if (scPhone) {
+    let startX = 0;
+    scPhone.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    scPhone.addEventListener("touchend", (e) => {
+      const diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 36) {
+        setShowcaseSlide(activeSlide + (diff > 0 ? 1 : -1));
       }
-    }
+    }, { passive: true });
   }
 
-  if (showcaseTrack) {
-    window.addEventListener("scroll", updateShowcaseOnScroll, { passive: true });
-    setShowcaseSlide(0);
-    updateShowcaseOnScroll();
-    renderShowcaseFrame();
-  }
+  setShowcaseSlide(0);
 
   // 1b. Playable Web Audio Demo Engine (4 distinct ambient/chill tracks, zero external deps)
   const demoTracks = [
