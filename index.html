@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2.4.0-carousel" />
+  <link rel="stylesheet" href="styles.css?v=2.4.1-swipe" />
 </head>
 <body>
   <!-- Subtle December Snowfall Canvas -->
@@ -227,25 +227,21 @@
       <div class="section-head">
         <div class="eyebrow">Inside MusicX</div>
         <h2>Designed to feel effortless.</h2>
-        <p>Swipe, click the steps, or use arrows to browse every real MusicX screen.</p>
+        <p>Swipe sideways on the phone or tap a step below to browse every real MusicX screen.</p>
       </div>
 
       <div class="showcase-grid">
         <div class="showcase-phone-wrap">
-          <div class="showcase-phone-row">
-            <button type="button" class="sc-arrow" id="scPrev" aria-label="Previous screen">&#8249;</button>
-            <div class="phone-frame showcase-phone" id="scPhone">
-              <div class="phone-screen showcase-screen">
-                <img class="showcase-img active" src="assets/screenshots/01-home.jpg" alt="Home & Personalized Mix" />
-                <img class="showcase-img" src="assets/screenshots/02-now-playing.jpg" alt="Now Playing" />
-                <img class="showcase-img" src="assets/screenshots/03-up-next.jpg" alt="Up Next Radio Queue" />
-                <img class="showcase-img" src="assets/screenshots/04-search-history.jpg" alt="Recent Searches" />
-                <img class="showcase-img" src="assets/screenshots/05-settings.jpg" alt="Liquid Glass Settings" />
-                <img class="showcase-img" src="assets/screenshots/06-dynamic-island.jpg" alt="Dynamic Island Live Capsule" />
-                <img class="showcase-img" src="assets/screenshots/07-lyrics.jpg" alt="Synced Karaoke Lyrics" />
-              </div>
+          <div class="phone-frame showcase-phone" id="scPhone">
+            <div class="phone-screen showcase-screen">
+              <img class="showcase-img active" src="assets/screenshots/01-home.jpg" alt="Home & Personalized Mix" draggable="false" />
+              <img class="showcase-img" src="assets/screenshots/02-now-playing.jpg" alt="Now Playing" draggable="false" />
+              <img class="showcase-img" src="assets/screenshots/03-up-next.jpg" alt="Up Next Radio Queue" draggable="false" />
+              <img class="showcase-img" src="assets/screenshots/04-search-history.jpg" alt="Recent Searches" draggable="false" />
+              <img class="showcase-img" src="assets/screenshots/05-settings.jpg" alt="Liquid Glass Settings" draggable="false" />
+              <img class="showcase-img" src="assets/screenshots/06-dynamic-island.jpg" alt="Dynamic Island Live Capsule" draggable="false" />
+              <img class="showcase-img" src="assets/screenshots/07-lyrics.jpg" alt="Synced Karaoke Lyrics" draggable="false" />
             </div>
-            <button type="button" class="sc-arrow" id="scNext" aria-label="Next screen">&#8250;</button>
           </div>
           <div class="showcase-dots" id="showcaseDots" aria-hidden="true"></div>
         </div>
@@ -418,6 +414,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=2.4.0-carousel"></script>
+  <script src="script.js?v=2.4.1-swipe"></script>
 </body>
 </html>

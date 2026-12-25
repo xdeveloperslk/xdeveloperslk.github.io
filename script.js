@@ -51,18 +51,24 @@ document.addEventListener("DOMContentLoaded", () => {
   showcaseSteps.forEach((st) => {
     st.addEventListener("click", () => setShowcaseSlide(Number(st.getAttribute("data-index"))));
   });
-  if (scPrev) scPrev.addEventListener("click", () => setShowcaseSlide(activeSlide - 1));
-  if (scNext) scNext.addEventListener("click", () => setShowcaseSlide(activeSlide + 1));
 
   if (scPhone) {
     let startX = 0;
-    scPhone.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
-    scPhone.addEventListener("touchend", (e) => {
-      const diff = startX - e.changedTouches[0].clientX;
+    let dragging = false;
+
+    scPhone.addEventListener("pointerdown", (e) => {
+      startX = e.clientX;
+      dragging = true;
+    });
+    scPhone.addEventListener("pointerup", (e) => {
+      if (!dragging) return;
+      dragging = false;
+      const diff = startX - e.clientX;
       if (Math.abs(diff) > 36) {
         setShowcaseSlide(activeSlide + (diff > 0 ? 1 : -1));
       }
-    }, { passive: true });
+    });
+    scPhone.addEventListener("pointercancel", () => { dragging = false; });
   }
 
   setShowcaseSlide(0);
