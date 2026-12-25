@@ -422,14 +422,34 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 3. December Dot-Matrix Snowfall (Nothing OS aesthetic)
+  // 3. Seasonal Effect: December Snow (Dec 1–31) -> Happy New Year Sparkles (Jan 1–7)
   const canvas = document.getElementById("snowCanvas");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (canvas && !prefersReducedMotion) {
+  const now = new Date();
+  const month = now.getMonth(); // 0 = Jan, 11 = Dec
+  const day = now.getDate();
+  const isDecember = month === 11;
+  const isNewYear = month === 0 && day >= 1 && day <= 7;
+
+  if (isNewYear) {
+    const banner = document.createElement("div");
+    banner.className = "ny-banner";
+    banner.setAttribute("role", "status");
+    banner.innerHTML = `
+      <span class="ny-dot" aria-hidden="true"></span>
+      <span>HAPPY NEW YEAR ${now.getFullYear()}</span>
+      <button type="button" aria-label="Close New Year banner">&times;</button>
+    `;
+    banner.querySelector("button").addEventListener("click", () => banner.remove());
+    document.body.appendChild(banner);
+  }
+
+  if (canvas && !prefersReducedMotion && (isDecember || isNewYear)) {
     const ctx = canvas.getContext("2d");
     let width = 0;
     let height = 0;
-    let flakes = [];
+    let particles = [];
+    const nyColors = ["#f5d06c", "#f5f5f7", "#d71921", "#ffe6a3"];
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -440,36 +460,39 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const targetCount = Math.min(Math.max(Math.floor(width / 18), 32), 75);
-      flakes = Array.from({ length: targetCount }, () => ({
+      particles = Array.from({ length: targetCount }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: Math.random() * 1.9 + 1.1,
-        vy: Math.random() * 0.65 + 0.35,
-        vx: (Math.random() - 0.5) * 0.25,
+        r: isNewYear ? Math.random() * 2.2 + 1.2 : Math.random() * 1.9 + 1.1,
+        vy: isNewYear ? Math.random() * 0.85 + 0.45 : Math.random() * 0.65 + 0.35,
+        vx: (Math.random() - 0.5) * (isNewYear ? 0.45 : 0.25),
         drift: Math.random() * Math.PI * 2,
-        opacity: Math.random() * 0.45 + 0.28,
+        opacity: Math.random() * 0.45 + 0.3,
+        color: isNewYear ? nyColors[Math.floor(Math.random() * nyColors.length)] : "#f5f5f7",
       }));
     }
 
     function step() {
       ctx.clearRect(0, 0, width, height);
-      for (const f of flakes) {
-        f.drift += 0.012;
-        f.y += f.vy;
-        f.x += f.vx + Math.sin(f.drift) * 0.25;
+      for (const p of particles) {
+        p.drift += isNewYear ? 0.022 : 0.012;
+        p.y += p.vy;
+        p.x += p.vx + Math.sin(p.drift) * (isNewYear ? 0.4 : 0.25);
 
-        if (f.y > height + 6) {
-          f.y = -6;
-          f.x = Math.random() * width;
+        if (p.y > height + 6) {
+          p.y = -6;
+          p.x = Math.random() * width;
         }
-        if (f.x > width + 6) f.x = -6;
-        if (f.x < -6) f.x = width + 6;
+        if (p.x > width + 6) p.x = -6;
+        if (p.x < -6) p.x = width + 6;
 
-        ctx.fillStyle = `rgba(245, 245, 247, ${f.opacity})`;
+        ctx.globalAlpha = p.opacity;
+        ctx.fillStyle = p.color;
         ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
       }
+      ctx.globalAlpha = 1;
       requestAnimationFrame(step);
     }
 

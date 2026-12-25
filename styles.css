@@ -57,6 +57,48 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Seasonal New Year Banner (auto-shown Jan 1 - Jan 7) */
+.ny-banner {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(34, 34, 36, 0.92);
+  backdrop-filter: blur(14px);
+  border: 1px dashed rgba(245, 208, 108, 0.55);
+  color: #f5f5f7;
+  font-family: var(--font-dot);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.ny-banner .ny-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f5d06c;
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+
+.ny-banner button {
+  border: none;
+  background: transparent;
+  color: rgba(245, 245, 247, 0.65);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
 /* December Snowfall Canvas */
 #snowCanvas {
   position: fixed;
