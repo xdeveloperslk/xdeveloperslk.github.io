@@ -44,19 +44,59 @@ document.addEventListener("DOMContentLoaded", () => {
     if (showcaseDesc && showcaseMeta[idx]) showcaseDesc.textContent = showcaseMeta[idx].desc;
   }
 
+  let targetProgress = 0;
+  let smoothProgress = 0;
+  let showcaseRaf = null;
+
+  function renderShowcaseFrame() {
+    if (!showcaseTrack || !showcaseImgs.length) return;
+    const totalSlides = showcaseImgs.length;
+    const maxSlide = totalSlides - 1;
+
+    // Smooth inertia interpolation (lerp)
+    smoothProgress += (targetProgress - smoothProgress) * 0.14;
+    if (Math.abs(targetProgress - smoothProgress) < 0.0005) {
+      smoothProgress = targetProgress;
+    }
+
+    const virtualIndex = smoothProgress * maxSlide;
+    const nearestIdx = Math.round(virtualIndex);
+    setShowcaseSlide(nearestIdx);
+
+    showcaseImgs.forEach((img, i) => {
+      const delta = i - virtualIndex; // 0 = centered, +1 = below, -1 = above
+      const clamped = Math.max(-1.2, Math.min(1.2, delta));
+      const translateY = clamped * 100;
+      const scale = 1 - Math.min(Math.abs(clamped), 1) * 0.05;
+      const opacity = Math.max(0, 1 - Math.abs(clamped) * 1.15);
+      img.style.transform = `translate3d(0, ${translateY.toFixed(2)}%, 0) scale(${scale.toFixed(3)})`;
+      img.style.opacity = opacity.toFixed(3);
+      img.style.zIndex = String(10 - Math.round(Math.abs(clamped) * 5));
+    });
+
+    if (Math.abs(targetProgress - smoothProgress) >= 0.0005) {
+      showcaseRaf = requestAnimationFrame(renderShowcaseFrame);
+    } else {
+      showcaseRaf = null;
+    }
+  }
+
   function updateShowcaseOnScroll() {
     if (!showcaseTrack || !showcaseImgs.length) return;
     const rect = showcaseTrack.getBoundingClientRect();
     const scrollable = showcaseTrack.offsetHeight - window.innerHeight;
     if (scrollable <= 0) return;
-    const progress = Math.min(Math.max(-rect.top / scrollable, 0), 0.999);
-    const idx = Math.floor(progress * showcaseImgs.length);
-    setShowcaseSlide(idx);
+    targetProgress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
+    if (!showcaseRaf) {
+      showcaseRaf = requestAnimationFrame(renderShowcaseFrame);
+    }
   }
 
   if (showcaseTrack) {
     window.addEventListener("scroll", updateShowcaseOnScroll, { passive: true });
     setShowcaseSlide(0);
+    updateShowcaseOnScroll();
+    renderShowcaseFrame();
   }
 
   // 1b. Playable Web Audio Demo Engine (4 distinct ambient/chill tracks, zero external deps)
