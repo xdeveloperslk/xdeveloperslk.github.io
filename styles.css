@@ -206,6 +206,38 @@ body {
   50% { opacity: 0.45; transform: scale(0.82); }
 }
 
+.download-stats {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.download-stats .stat-label {
+  color: var(--text-tertiary);
+}
+
+.download-stats .stat-value {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.download-stats .stat-sep {
+  color: var(--text-tertiary);
+}
+
+.download-stats .stat-sub {
+  color: var(--text-secondary);
+}
+
 .hero h1 {
   font-family: var(--font-dot);
   font-size: clamp(2.5rem, 5.5vw, 4.4rem);

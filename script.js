@@ -100,4 +100,32 @@ document.addEventListener("DOMContentLoaded", () => {
     resize();
     requestAnimationFrame(step);
   }
+
+  // 4. Live GitHub Releases Download Counter
+  const totalEl = document.getElementById("totalDownloads");
+  const latestEl = document.getElementById("latestDownloads");
+  if (totalEl && latestEl) {
+    fetch("https://api.github.com/repos/xdeveloperslk/musicx-updates/releases")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((releases) => {
+        if (!Array.isArray(releases)) return;
+        let total = 0;
+        let latestTotal = 0;
+        let latestTag = "";
+        releases.forEach((rel, idx) => {
+          const assets = Array.isArray(rel.assets) ? rel.assets : [];
+          const count = assets.reduce((sum, a) => sum + (a.download_count || 0), 0);
+          total += count;
+          if (idx === 0) {
+            latestTotal = count;
+            latestTag = rel.tag_name || "latest";
+          }
+        });
+        totalEl.textContent = total.toLocaleString();
+        latestEl.textContent = `${latestTag}: ${latestTotal.toLocaleString()}`;
+      })
+      .catch(() => {
+        // Keep placeholder if offline or rate-limited
+      });
+  }
 });
