@@ -86,7 +86,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const rect = showcaseTrack.getBoundingClientRect();
     const scrollable = showcaseTrack.offsetHeight - window.innerHeight;
     if (scrollable <= 0) return;
-    targetProgress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
+    const rawProgress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
+    const maxSlide = showcaseImgs.length - 1;
+    // Always snap target to a full slide so a screenshot never stops halfway
+    targetProgress = Math.round(rawProgress * maxSlide) / maxSlide;
     if (!showcaseRaf) {
       showcaseRaf = requestAnimationFrame(renderShowcaseFrame);
     }
