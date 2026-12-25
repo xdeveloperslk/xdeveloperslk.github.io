@@ -46,6 +46,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let targetProgress = 0;
   let smoothProgress = 0;
+  let currentStepSlide = 0;
+  let stepLocked = false;
   let showcaseRaf = null;
 
   function renderShowcaseFrame() {
@@ -53,8 +55,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const totalSlides = showcaseImgs.length;
     const maxSlide = totalSlides - 1;
 
-    // Smooth inertia interpolation (lerp)
-    smoothProgress += (targetProgress - smoothProgress) * 0.14;
+    // Gentle, calm inertia interpolation (one smooth slide at a time)
+    smoothProgress += (targetProgress - smoothProgress) * 0.11;
     if (Math.abs(targetProgress - smoothProgress) < 0.0005) {
       smoothProgress = targetProgress;
     }
@@ -64,7 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setShowcaseSlide(nearestIdx);
 
     showcaseImgs.forEach((img, i) => {
-      const delta = i - virtualIndex; // 0 = centered, +1 = below, -1 = above
+      const delta = i - virtualIndex;
       const clamped = Math.max(-1.2, Math.min(1.2, delta));
       const translateY = clamped * 100;
       const scale = 1 - Math.min(Math.abs(clamped), 1) * 0.05;
@@ -86,12 +88,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const rect = showcaseTrack.getBoundingClientRect();
     const scrollable = showcaseTrack.offsetHeight - window.innerHeight;
     if (scrollable <= 0) return;
+
     const rawProgress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
     const maxSlide = showcaseImgs.length - 1;
-    // Always snap target to a full slide so a screenshot never stops halfway
-    targetProgress = Math.round(rawProgress * maxSlide) / maxSlide;
-    if (!showcaseRaf) {
-      showcaseRaf = requestAnimationFrame(renderShowcaseFrame);
+    const desiredSlide = Math.round(rawProgress * maxSlide);
+
+    if (desiredSlide !== currentStepSlide && !stepLocked) {
+      // Advance strictly by 1 slide at a time, regardless of scroll speed
+      currentStepSlide += desiredSlide > currentStepSlide ? 1 : -1;
+      targetProgress = currentStepSlide / maxSlide;
+      stepLocked = true;
+      setTimeout(() => {
+        stepLocked = false;
+      }, 480);
+      if (!showcaseRaf) {
+        showcaseRaf = requestAnimationFrame(renderShowcaseFrame);
+      }
     }
   }
 
