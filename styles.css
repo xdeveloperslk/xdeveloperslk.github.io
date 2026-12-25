@@ -24,6 +24,22 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus,
+button:focus,
+input:focus,
+[role="button"]:focus {
+  outline: none;
+}
+
+button,
+a,
+.showcase-dot,
+.showcase-step {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 html {
