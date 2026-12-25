@@ -101,31 +101,72 @@ document.addEventListener("DOMContentLoaded", () => {
     requestAnimationFrame(step);
   }
 
-  // 4. Live GitHub Releases Download Counter
+  // 4. Live GitHub Releases Download Counter with smooth count-up animation
   const totalEl = document.getElementById("totalDownloads");
   const latestEl = document.getElementById("latestDownloads");
-  if (totalEl && latestEl) {
-    fetch("https://api.github.com/repos/xdeveloperslk/musicx-updates/releases")
+  const globalEl = document.getElementById("globalDownloads");
+  const cnEl = document.getElementById("cnDownloads");
+  let currentDisplayedTotal = 0;
+
+  function animateCounter(el, from, to, duration = 900) {
+    if (from === to) {
+      el.textContent = to.toLocaleString();
+      return;
+    }
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = Math.round(from + (to - from) * eased);
+      el.textContent = value.toLocaleString();
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        currentDisplayedTotal = to;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function refreshDownloadStats() {
+    if (!totalEl) return;
+    fetch(`https://api.github.com/repos/xdeveloperslk/musicx-updates/releases?t=${Date.now()}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((releases) => {
         if (!Array.isArray(releases)) return;
         let total = 0;
         let latestTotal = 0;
+        let globalTotal = 0;
+        let cnTotal = 0;
         let latestTag = "";
+
         releases.forEach((rel, idx) => {
           const assets = Array.isArray(rel.assets) ? rel.assets : [];
-          const count = assets.reduce((sum, a) => sum + (a.download_count || 0), 0);
-          total += count;
+          let relCount = 0;
+          assets.forEach((a) => {
+            const c = a.download_count || 0;
+            relCount += c;
+            const name = (a.name || "").toLowerCase();
+            if (name.includes("global")) globalTotal += c;
+            else if (name.includes("cn")) cnTotal += c;
+          });
+          total += relCount;
           if (idx === 0) {
-            latestTotal = count;
+            latestTotal = relCount;
             latestTag = rel.tag_name || "latest";
           }
         });
-        totalEl.textContent = total.toLocaleString();
-        latestEl.textContent = `${latestTag}: ${latestTotal.toLocaleString()}`;
+
+        animateCounter(totalEl, currentDisplayedTotal, total);
+        if (latestEl) latestEl.textContent = `${latestTag} (${latestTotal})`;
+        if (globalEl) globalEl.textContent = globalTotal.toLocaleString();
+        if (cnEl) cnEl.textContent = cnTotal.toLocaleString();
       })
       .catch(() => {
-        // Keep placeholder if offline or rate-limited
+        // Keep current numbers if offline or rate-limited
       });
   }
+
+  refreshDownloadStats();
+  setInterval(refreshDownloadStats, 60000);
 });

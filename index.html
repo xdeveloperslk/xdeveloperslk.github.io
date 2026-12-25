@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2.0.2-stats" />
+  <link rel="stylesheet" href="styles.css?v=2.0.3-live" />
 </head>
 <body>
   <!-- Subtle December Snowfall Canvas -->
@@ -64,10 +64,30 @@
           <span>Release v2.0.1 &bull; Global &amp; CN Versions</span>
         </div>
         <div class="download-stats" id="downloadStats" aria-live="polite">
-          <span class="stat-label">DOWNLOADS</span>
-          <span class="stat-value" id="totalDownloads">--</span>
-          <span class="stat-sep">&bull;</span>
-          <span class="stat-sub" id="latestDownloads">v2.0.1: --</span>
+          <div class="stats-head">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>LIVE DOWNLOADS</span>
+          </div>
+          <div class="stats-main">
+            <span class="stat-value" id="totalDownloads">0</span>
+            <span class="stat-unit">TOTAL</span>
+          </div>
+          <div class="stats-breakdown">
+            <div class="stat-item">
+              <span class="stat-mini-label">LATEST</span>
+              <span class="stat-mini-value" id="latestDownloads">--</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-mini-label">GLOBAL</span>
+              <span class="stat-mini-value" id="globalDownloads">--</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-mini-label">CN</span>
+              <span class="stat-mini-value" id="cnDownloads">--</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -382,6 +402,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=2.0.2-stats"></script>
+  <script src="script.js?v=2.0.3-live"></script>
 </body>
 </html>
