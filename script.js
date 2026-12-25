@@ -3,21 +3,252 @@ document.addEventListener("DOMContentLoaded", () => {
   document.documentElement.removeAttribute("data-theme");
   localStorage.removeItem("musicx_web_theme");
 
-  // 1. Interactive Hero Phone Screen Switcher
+  // 1. Interactive Hero Phone Switcher (Mini App Demo + Real Screenshots)
   const heroImg = document.getElementById("heroScreenImg");
+  const miniApp = document.getElementById("miniApp");
   const pills = document.querySelectorAll(".preview-pill");
   pills.forEach((pill) => {
     pill.addEventListener("click", () => {
       pills.forEach((p) => p.classList.remove("active"));
       pill.classList.add("active");
-      const src = pill.getAttribute("data-src");
-      heroImg.style.opacity = "0.35";
-      setTimeout(() => {
-        heroImg.src = src;
-        heroImg.style.opacity = "1";
-      }, 130);
+      const mode = pill.getAttribute("data-mode");
+      if (mode === "demo") {
+        if (heroImg) heroImg.classList.add("is-hidden");
+        if (miniApp) miniApp.classList.remove("is-hidden");
+      } else {
+        const src = pill.getAttribute("data-src");
+        if (miniApp) miniApp.classList.add("is-hidden");
+        if (heroImg) {
+          heroImg.classList.remove("is-hidden");
+          heroImg.style.opacity = "0.35";
+          setTimeout(() => {
+            heroImg.src = src;
+            heroImg.style.opacity = "1";
+          }, 130);
+        }
+      }
     });
   });
+
+  // 1b. Interactive MusicX Mini App Demo
+  const demoTracks = [
+    {
+      title: "Midnight Echo",
+      artist: "X - Developers Radio",
+      duration: 194,
+      lyrics: [
+        "Silent city glowing on the glass",
+        "Dots of light fading as we pass",
+        "Turn the bass up, feel the winter air",
+        "Pure sound floating everywhere",
+        "No more noise, just rhythm in the night",
+        "Every beat hits clean and bright",
+      ],
+    },
+    {
+      title: "Ash & Snow",
+      artist: "Liquid Glass Sessions",
+      duration: 178,
+      lyrics: [
+        "December falling soft and slow",
+        "Monochrome streets begin to glow",
+        "Static drops inside the frame",
+        "Playing tracks without a name",
+        "Zero repeats, fresh into the queue",
+        "Every melody feels brand new",
+      ],
+    },
+    {
+      title: "Colombo Nights",
+      artist: "Local Charts • LK",
+      duration: 212,
+      lyrics: [
+        "Ocean breeze along the midnight road",
+        "Headphones on, lightening the load",
+        "Lyrics synced right to the flow",
+        "Karaoke lines begin to show",
+        "Keep the music playing till the dawn",
+        "Even when the screen is off",
+      ],
+    },
+    {
+      title: "Dot Matrix Pulse",
+      artist: "Global Top Mix",
+      duration: 165,
+      lyrics: [
+        "Pixels aligned in crisp symmetry",
+        "Built for sound, completely free",
+        "Five-band EQ tuned just right",
+        "Crossfade smooth into the night",
+        "Offline ready anywhere you go",
+        "Pure music, nothing else to know",
+      ],
+    },
+  ];
+
+  let maIndex = 0;
+  let maPlaying = false;
+  let maTime = 54;
+  let maTimer = null;
+
+  const maTrackList = document.getElementById("maTrackList");
+  const maQueueList = document.getElementById("maQueueList");
+  const maTitle = document.getElementById("maTitle");
+  const maArtist = document.getElementById("maArtist");
+  const maMpTitle = document.getElementById("maMpTitle");
+  const maMpArtist = document.getElementById("maMpArtist");
+  const maSeek = document.getElementById("maSeek");
+  const maElapsed = document.getElementById("maElapsed");
+  const maDuration = document.getElementById("maDuration");
+  const maEq = document.getElementById("maEq");
+  const maPlayBtn = document.getElementById("maPlay");
+  const maMpPlayBtn = document.getElementById("maMpPlay");
+  const maPlayIcon = document.getElementById("maPlayIcon");
+  const maMpIcon = document.getElementById("maMpIcon");
+  const maLyricsEl = document.getElementById("maLyrics");
+  const maMiniplayer = document.getElementById("maMiniplayer");
+  const maTabs = document.querySelectorAll(".ma-tab");
+  const maViews = document.querySelectorAll(".ma-view");
+
+  function fmtTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s < 10 ? "0" : ""}${s}`;
+  }
+
+  function setPlayIcons() {
+    const svg = maPlaying
+      ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
+      : '<polygon points="6 4 20 12 6 20 6 4"/>';
+    if (maPlayIcon) maPlayIcon.innerHTML = svg;
+    if (maMpIcon) maMpIcon.innerHTML = svg;
+    if (maEq) maEq.classList.toggle("playing", maPlaying);
+  }
+
+  function renderLists() {
+    const build = (container) => {
+      if (!container) return;
+      container.innerHTML = "";
+      demoTracks.forEach((t, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `ma-track-row${idx === maIndex ? " active" : ""}`;
+        btn.innerHTML = `
+          <span class="ma-track-dot">${idx + 1}</span>
+          <span class="ma-track-text">
+            <span class="ma-track-name">${t.title}</span>
+            <span class="ma-track-sub">${t.artist}</span>
+          </span>
+        `;
+        btn.addEventListener("click", () => {
+          maIndex = idx;
+          maTime = 0;
+          maPlaying = true;
+          updateTrackUI();
+          switchTab("player");
+          startTimer();
+        });
+        container.appendChild(btn);
+      });
+    };
+    build(maTrackList);
+    build(maQueueList);
+  }
+
+  function updateLyrics() {
+    if (!maLyricsEl) return;
+    const t = demoTracks[maIndex];
+    const activeLine = Math.min(
+      Math.floor((maTime / t.duration) * t.lyrics.length),
+      t.lyrics.length - 1
+    );
+    maLyricsEl.innerHTML = t.lyrics
+      .map(
+        (line, i) =>
+          `<div class="ma-lyric-line${i === activeLine ? " active" : ""}">${line}</div>`
+      )
+      .join("");
+  }
+
+  function updateTrackUI() {
+    const t = demoTracks[maIndex];
+    if (maTitle) maTitle.textContent = t.title;
+    if (maArtist) maArtist.textContent = t.artist;
+    if (maMpTitle) maMpTitle.textContent = t.title;
+    if (maMpArtist) maMpArtist.textContent = t.artist;
+    if (maDuration) maDuration.textContent = fmtTime(t.duration);
+    if (maElapsed) maElapsed.textContent = fmtTime(maTime);
+    if (maSeek) maSeek.value = Math.round((maTime / t.duration) * 100);
+    setPlayIcons();
+    renderLists();
+    updateLyrics();
+  }
+
+  function startTimer() {
+    if (maTimer) clearInterval(maTimer);
+    if (!maPlaying) return;
+    maTimer = setInterval(() => {
+      const t = demoTracks[maIndex];
+      maTime += 1;
+      if (maTime >= t.duration) {
+        maIndex = (maIndex + 1) % demoTracks.length;
+        maTime = 0;
+        updateTrackUI();
+      } else {
+        if (maElapsed) maElapsed.textContent = fmtTime(maTime);
+        if (maSeek) maSeek.value = Math.round((maTime / t.duration) * 100);
+        updateLyrics();
+      }
+    }, 1000);
+  }
+
+  function togglePlay() {
+    maPlaying = !maPlaying;
+    setPlayIcons();
+    startTimer();
+  }
+
+  function switchTab(tabName) {
+    maTabs.forEach((b) => b.classList.toggle("active", b.getAttribute("data-tab") === tabName));
+    maViews.forEach((v) => v.classList.toggle("active", v.getAttribute("data-view") === tabName));
+    if (maMiniplayer) maMiniplayer.classList.toggle("is-hidden", tabName === "player");
+  }
+
+  maTabs.forEach((btn) => {
+    btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+  });
+
+  const mpInfo = document.querySelector(".ma-mp-info");
+  if (mpInfo) mpInfo.addEventListener("click", () => switchTab("player"));
+  if (maPlayBtn) maPlayBtn.addEventListener("click", togglePlay);
+  if (maMpPlayBtn) maMpPlayBtn.addEventListener("click", togglePlay);
+
+  const prevBtn = document.getElementById("maPrev");
+  const nextBtn = document.getElementById("maNext");
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      maIndex = (maIndex - 1 + demoTracks.length) % demoTracks.length;
+      maTime = 0;
+      updateTrackUI();
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      maIndex = (maIndex + 1) % demoTracks.length;
+      maTime = 0;
+      updateTrackUI();
+    });
+  }
+  if (maSeek) {
+    maSeek.addEventListener("input", () => {
+      const t = demoTracks[maIndex];
+      maTime = Math.round((Number(maSeek.value) / 100) * t.duration);
+      if (maElapsed) maElapsed.textContent = fmtTime(maTime);
+      updateLyrics();
+    });
+  }
+
+  updateTrackUI();
 
   // 2. Interactive Device Region -> Global vs CN Recommender
   const deviceChips = document.querySelectorAll(".device-chip");
