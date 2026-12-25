@@ -101,14 +101,33 @@ document.addEventListener("DOMContentLoaded", () => {
     requestAnimationFrame(step);
   }
 
-  // 4. Live GitHub Releases Download Counter with smooth count-up animation
+  // 4. Scroll-Reveal Animations (makes the page animate smoothly as you scroll)
+  const revealTargets = document.querySelectorAll(
+    ".section-head, .feature-card, .shot-card, .edition-card, .table-card, .step-card, .download-stats"
+  );
+  revealTargets.forEach((el, idx) => {
+    el.classList.add("reveal");
+    if (
+      el.classList.contains("feature-card") ||
+      el.classList.contains("step-card") ||
+      el.classList.contains("shot-card")
+    ) {
+      el.style.transitionDelay = `${(idx % 4) * 65}ms`;
+    }
+  });
+
+  // 5. Live GitHub Releases Download Counter (animates when scrolled into view)
+  const statsCard = document.getElementById("downloadStats");
   const totalEl = document.getElementById("totalDownloads");
   const latestEl = document.getElementById("latestDownloads");
   const globalEl = document.getElementById("globalDownloads");
   const cnEl = document.getElementById("cnDownloads");
   let currentDisplayedTotal = 0;
+  let pendingTotal = null;
+  let statsVisible = false;
 
-  function animateCounter(el, from, to, duration = 900) {
+  function animateCounter(el, from, to, duration = 1100) {
+    if (!el) return;
     if (from === to) {
       el.textContent = to.toLocaleString();
       return;
@@ -157,14 +176,42 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
 
-        animateCounter(totalEl, currentDisplayedTotal, total);
+        pendingTotal = total;
         if (latestEl) latestEl.textContent = `${latestTag} (${latestTotal})`;
         if (globalEl) globalEl.textContent = globalTotal.toLocaleString();
         if (cnEl) cnEl.textContent = cnTotal.toLocaleString();
+
+        if (statsVisible) {
+          animateCounter(totalEl, currentDisplayedTotal, total);
+        }
       })
       .catch(() => {
         // Keep current numbers if offline or rate-limited
       });
+  }
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            if (entry.target === statsCard && !statsVisible) {
+              statsVisible = true;
+              if (pendingTotal !== null) {
+                animateCounter(totalEl, 0, pendingTotal);
+              }
+            }
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    revealTargets.forEach((el) => observer.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add("is-visible"));
+    statsVisible = true;
   }
 
   refreshDownloadStats();

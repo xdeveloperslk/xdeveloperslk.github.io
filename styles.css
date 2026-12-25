@@ -206,19 +206,24 @@ body {
   50% { opacity: 0.45; transform: scale(0.82); }
 }
 
+.stats-section {
+  padding: 20px 0 44px;
+  text-align: center;
+}
+
 .download-stats {
-  margin-top: 18px;
   display: inline-flex;
   flex-direction: column;
-  gap: 10px;
-  min-width: 280px;
+  align-items: center;
+  gap: 12px;
+  min-width: 320px;
   max-width: 100%;
-  padding: 16px 20px;
-  border-radius: 20px;
+  padding: 28px 36px;
+  border-radius: 24px;
   background: var(--bg-surface);
   border: 1px dashed var(--border-strong);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
-  text-align: left;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+  text-align: center;
 }
 
 .stats-head {
@@ -226,22 +231,23 @@ body {
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   color: var(--text-tertiary);
 }
 
 .stats-main {
   display: flex;
   align-items: baseline;
+  justify-content: center;
   gap: 10px;
   line-height: 1;
 }
 
 .download-stats .stat-value {
   font-family: var(--font-dot);
-  font-size: 2.6rem;
+  font-size: clamp(2.8rem, 6vw, 4rem);
   font-weight: 800;
   color: var(--text-primary);
   letter-spacing: 0.02em;
@@ -250,43 +256,58 @@ body {
 
 .download-stats .stat-unit {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
   color: var(--text-tertiary);
 }
 
 .stats-breakdown {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding-top: 10px;
+  justify-content: center;
+  gap: 20px;
+  padding-top: 14px;
   border-top: 1px dashed var(--divider);
+  width: 100%;
 }
 
 .stat-item {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  gap: 3px;
 }
 
 .stat-mini-label {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.64rem;
   letter-spacing: 0.08em;
   color: var(--text-tertiary);
 }
 
 .stat-mini-value {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .stat-divider {
   width: 1px;
-  height: 24px;
+  height: 26px;
   background: var(--divider);
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .hero h1 {

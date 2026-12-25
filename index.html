@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2.0.3-live" />
+  <link rel="stylesheet" href="styles.css?v=2.0.4-scroll" />
 </head>
 <body>
   <!-- Subtle December Snowfall Canvas -->
@@ -58,36 +58,6 @@
           <span>~5.8 MB Package</span>
           <span>&bull;</span>
           <span>100% Free &amp; Ad-Free</span>
-        </div>
-        <div class="release-line">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>Release v2.0.1 &bull; Global &amp; CN Versions</span>
-        </div>
-        <div class="download-stats" id="downloadStats" aria-live="polite">
-          <div class="stats-head">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>LIVE DOWNLOADS</span>
-          </div>
-          <div class="stats-main">
-            <span class="stat-value" id="totalDownloads">0</span>
-            <span class="stat-unit">TOTAL</span>
-          </div>
-          <div class="stats-breakdown">
-            <div class="stat-item">
-              <span class="stat-mini-label">LATEST</span>
-              <span class="stat-mini-value" id="latestDownloads">--</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-              <span class="stat-mini-label">GLOBAL</span>
-              <span class="stat-mini-value" id="globalDownloads">--</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-              <span class="stat-mini-label">CN</span>
-              <span class="stat-mini-value" id="cnDownloads">--</span>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -387,6 +357,38 @@
     </div>
   </section>
 
+  <!-- Live Downloads Section (Animates on Scroll) -->
+  <section id="stats" class="stats-section">
+    <div class="container">
+      <div class="download-stats reveal" id="downloadStats" aria-live="polite">
+        <div class="stats-head">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>LIVE DOWNLOADS</span>
+        </div>
+        <div class="stats-main">
+          <span class="stat-value" id="totalDownloads">0</span>
+          <span class="stat-unit">TOTAL</span>
+        </div>
+        <div class="stats-breakdown">
+          <div class="stat-item">
+            <span class="stat-mini-label">LATEST</span>
+            <span class="stat-mini-value" id="latestDownloads">--</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-mini-label">GLOBAL</span>
+            <span class="stat-mini-value" id="globalDownloads">--</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-mini-label">CN</span>
+            <span class="stat-mini-value" id="cnDownloads">--</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer>
     <div class="container footer-inner">
@@ -402,6 +404,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=2.0.3-live"></script>
+  <script src="script.js?v=2.0.4-scroll"></script>
 </body>
 </html>
