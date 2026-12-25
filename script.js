@@ -44,4 +44,60 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+
+  // 3. December Dot-Matrix Snowfall (Nothing OS aesthetic)
+  const canvas = document.getElementById("snowCanvas");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (canvas && !prefersReducedMotion) {
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let flakes = [];
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const targetCount = Math.min(Math.max(Math.floor(width / 18), 32), 75);
+      flakes = Array.from({ length: targetCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.9 + 1.1,
+        vy: Math.random() * 0.65 + 0.35,
+        vx: (Math.random() - 0.5) * 0.25,
+        drift: Math.random() * Math.PI * 2,
+        opacity: Math.random() * 0.45 + 0.28,
+      }));
+    }
+
+    function step() {
+      ctx.clearRect(0, 0, width, height);
+      for (const f of flakes) {
+        f.drift += 0.012;
+        f.y += f.vy;
+        f.x += f.vx + Math.sin(f.drift) * 0.25;
+
+        if (f.y > height + 6) {
+          f.y = -6;
+          f.x = Math.random() * width;
+        }
+        if (f.x > width + 6) f.x = -6;
+        if (f.x < -6) f.x = width + 6;
+
+        ctx.fillStyle = `rgba(245, 245, 247, ${f.opacity})`;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(step);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+    requestAnimationFrame(step);
+  }
 });

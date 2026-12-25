@@ -6,15 +6,14 @@
   <title>MusicX — X - Developers</title>
   <meta name="description" content="MusicX by X - Developers. Free, ad-free Liquid Glass Android music player with synced karaoke lyrics, offline downloads, 5-band equalizer, and dedicated Global & CN versions." />
   <link rel="icon" type="image/png" href="assets/icons/x-developers-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Animated Liquid Glass Ambient Backdrop -->
-  <div class="ambient-mesh" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
+  <!-- Subtle December Snowfall Canvas -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
   <!-- Floating Liquid Glass Navbar -->
   <div class="navbar-wrap">
@@ -61,6 +60,7 @@
           <span>100% Free &amp; Ad-Free</span>
         </div>
         <div class="release-line">
+          <span class="live-dot" aria-hidden="true"></span>
           <span>Release v2.0.1 &bull; Global &amp; CN Versions</span>
         </div>
       </div>
