@@ -3,36 +3,61 @@ document.addEventListener("DOMContentLoaded", () => {
   document.documentElement.removeAttribute("data-theme");
   localStorage.removeItem("musicx_web_theme");
 
-  // 1. Hero Switcher: Playable Demo App + Real Screenshots
-  const heroImg = document.getElementById("heroScreenImg");
-  const hotspotLayer = document.getElementById("phoneHotspots");
-  const miniApp = document.getElementById("miniApp");
-  const pills = document.querySelectorAll(".preview-pill");
+  // 1. Sticky Scroll-Driven Phone Showcase (Real Screenshots)
+  const showcaseTrack = document.getElementById("showcaseTrack");
+  const showcaseImgs = document.querySelectorAll(".showcase-img");
+  const showcaseSteps = document.querySelectorAll(".showcase-step");
+  const showcaseDotsWrap = document.getElementById("showcaseDots");
+  const showcaseCounter = document.getElementById("showcaseCounter");
+  const showcaseTitle = document.getElementById("showcaseTitle");
+  const showcaseDesc = document.getElementById("showcaseDesc");
 
-  pills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      pills.forEach((p) => p.classList.remove("active"));
-      pill.classList.add("active");
-      const mode = pill.getAttribute("data-mode");
-      if (mode === "demo") {
-        if (heroImg) heroImg.classList.add("is-hidden");
-        if (hotspotLayer) hotspotLayer.classList.add("is-hidden");
-        if (miniApp) miniApp.classList.remove("is-hidden");
-      } else {
-        const src = pill.getAttribute("data-src");
-        if (miniApp) miniApp.classList.add("is-hidden");
-        if (hotspotLayer) hotspotLayer.classList.add("is-hidden");
-        if (heroImg) {
-          heroImg.classList.remove("is-hidden");
-          heroImg.style.opacity = "0.35";
-          setTimeout(() => {
-            heroImg.src = src;
-            heroImg.style.opacity = "1";
-          }, 110);
-        }
-      }
+  const showcaseMeta = [
+    { title: "Home & Personalized Mix", desc: "Your daily mix, charts, and mood-based recommendations rendered in crisp Liquid Glass." },
+    { title: "Now Playing", desc: "Full-bleed dynamic artwork glow, smooth playback controls, and instant queue access." },
+    { title: "Up Next Radio", desc: "Smart anti-repeat queue engine with artist interleaving and instant track pre-buffering." },
+    { title: "Recent Searches", desc: "Persisted and debounced search history with strict music-only YouTube filtering." },
+    { title: "Liquid Glass Settings", desc: "Customize audio quality, equalizer, sleep timer, backups, and in-app OTA updates." },
+    { title: "Dynamic Island Capsule", desc: "Native live media capsule integration and lock-screen lyric sync on supported devices." },
+    { title: "Synced Karaoke Lyrics", desc: "100ms beat-synced karaoke font glow with Sinhala & international lyrics." },
+  ];
+
+  if (showcaseDotsWrap && showcaseImgs.length) {
+    showcaseDotsWrap.innerHTML = "";
+    showcaseImgs.forEach(() => {
+      const d = document.createElement("span");
+      d.className = "showcase-dot";
+      showcaseDotsWrap.appendChild(d);
     });
-  });
+  }
+  const showcaseDots = document.querySelectorAll(".showcase-dot");
+  let activeSlide = -1;
+
+  function setShowcaseSlide(idx) {
+    if (idx === activeSlide || !showcaseImgs.length) return;
+    activeSlide = idx;
+    showcaseImgs.forEach((img, i) => img.classList.toggle("active", i === idx));
+    showcaseSteps.forEach((st, i) => st.classList.toggle("active", i === idx));
+    showcaseDots.forEach((dot, i) => dot.classList.toggle("active", i === idx));
+    if (showcaseCounter) showcaseCounter.textContent = `0${idx + 1} / 0${showcaseImgs.length}`;
+    if (showcaseTitle && showcaseMeta[idx]) showcaseTitle.textContent = showcaseMeta[idx].title;
+    if (showcaseDesc && showcaseMeta[idx]) showcaseDesc.textContent = showcaseMeta[idx].desc;
+  }
+
+  function updateShowcaseOnScroll() {
+    if (!showcaseTrack || !showcaseImgs.length) return;
+    const rect = showcaseTrack.getBoundingClientRect();
+    const scrollable = showcaseTrack.offsetHeight - window.innerHeight;
+    if (scrollable <= 0) return;
+    const progress = Math.min(Math.max(-rect.top / scrollable, 0), 0.999);
+    const idx = Math.floor(progress * showcaseImgs.length);
+    setShowcaseSlide(idx);
+  }
+
+  if (showcaseTrack) {
+    window.addEventListener("scroll", updateShowcaseOnScroll, { passive: true });
+    setShowcaseSlide(0);
+  }
 
   // 1b. Playable Web Audio Demo Engine (4 distinct ambient/chill tracks, zero external deps)
   const demoTracks = [

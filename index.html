@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2.2.1-realui" />
+  <link rel="stylesheet" href="styles.css?v=2.3.0-sticky" />
 </head>
 <body>
   <!-- Subtle December Snowfall Canvas -->
@@ -65,9 +65,6 @@
       <div class="hero-visual">
         <div class="phone-frame">
           <div class="phone-screen" id="realPhoneScreen">
-            <img id="heroScreenImg" src="assets/screenshots/01-home.jpg" alt="MusicX Real App Preview" class="is-hidden" />
-            <div class="phone-hotspots is-hidden" id="phoneHotspots" aria-label="Interactive app screen navigation"></div>
-
             <!-- Playable MusicX Demo App -->
             <div class="mini-app" id="miniApp" aria-label="Playable MusicX Demo">
               <div class="ma-status">
@@ -143,16 +140,6 @@
           </div>
         </div>
         <div class="preview-hint">TAP A TRACK TO PLAY REAL AUDIO</div>
-        <div class="preview-pills">
-          <button class="preview-pill active" data-mode="demo">Try App</button>
-          <button class="preview-pill" data-src="assets/screenshots/01-home.jpg">Home</button>
-          <button class="preview-pill" data-src="assets/screenshots/02-now-playing.jpg">Now Playing</button>
-          <button class="preview-pill" data-src="assets/screenshots/03-up-next.jpg">Up Next</button>
-          <button class="preview-pill" data-src="assets/screenshots/04-search-history.jpg">Search</button>
-          <button class="preview-pill" data-src="assets/screenshots/05-settings.jpg">Settings</button>
-          <button class="preview-pill" data-src="assets/screenshots/06-dynamic-island.jpg">Dynamic Island</button>
-          <button class="preview-pill" data-src="assets/screenshots/07-lyrics.jpg">Lyrics</button>
-        </div>
       </div>
     </div>
   </header>
@@ -234,57 +221,48 @@
     </div>
   </section>
 
-  <!-- Inside App Screenshots Gallery (100% Full Uncropped Fit) -->
-  <section id="screenshots">
+  <!-- Sticky Scroll-Driven Phone Showcase (Real Screenshots) -->
+  <section id="screenshots" class="showcase-section">
     <div class="container">
       <div class="section-head">
         <div class="eyebrow">Inside MusicX</div>
         <h2>Designed to feel effortless.</h2>
-        <p>Full uncropped screens straight from MusicX across Home, Now Playing, Up Next, Search, Settings, and Dynamic Island.</p>
+        <p>Scroll down to move through real MusicX screens inside the phone frame.</p>
       </div>
 
-      <div class="gallery-track">
-        <div class="shot-card liquid-glass">
-          <div class="shot-screen">
-            <img src="assets/screenshots/01-home.jpg" alt="Home & Personalized Mix" loading="lazy" />
+      <div class="showcase-track" id="showcaseTrack">
+        <div class="showcase-sticky">
+          <div class="showcase-grid">
+            <div class="showcase-phone-wrap">
+              <div class="phone-frame showcase-phone">
+                <div class="phone-screen showcase-screen">
+                  <img class="showcase-img active" src="assets/screenshots/01-home.jpg" alt="Home & Personalized Mix" />
+                  <img class="showcase-img" src="assets/screenshots/02-now-playing.jpg" alt="Now Playing" />
+                  <img class="showcase-img" src="assets/screenshots/03-up-next.jpg" alt="Up Next Radio Queue" />
+                  <img class="showcase-img" src="assets/screenshots/04-search-history.jpg" alt="Recent Searches" />
+                  <img class="showcase-img" src="assets/screenshots/05-settings.jpg" alt="Liquid Glass Settings" />
+                  <img class="showcase-img" src="assets/screenshots/06-dynamic-island.jpg" alt="Dynamic Island Live Capsule" />
+                  <img class="showcase-img" src="assets/screenshots/07-lyrics.jpg" alt="Synced Karaoke Lyrics" />
+                </div>
+              </div>
+              <div class="showcase-dots" id="showcaseDots" aria-hidden="true"></div>
+            </div>
+
+            <div class="showcase-caption-col">
+              <div class="showcase-counter" id="showcaseCounter">01 / 07</div>
+              <h3 class="showcase-title" id="showcaseTitle">Home &amp; Personalized Mix</h3>
+              <p class="showcase-desc" id="showcaseDesc">Your daily mix, charts, and mood-based recommendations rendered in crisp Liquid Glass.</p>
+              <div class="showcase-steps" id="showcaseSteps">
+                <div class="showcase-step active" data-index="0"><span>01</span>Home</div>
+                <div class="showcase-step" data-index="1"><span>02</span>Now Playing</div>
+                <div class="showcase-step" data-index="2"><span>03</span>Up Next Radio</div>
+                <div class="showcase-step" data-index="3"><span>04</span>Recent Searches</div>
+                <div class="showcase-step" data-index="4"><span>05</span>Settings</div>
+                <div class="showcase-step" data-index="5"><span>06</span>Dynamic Island</div>
+                <div class="showcase-step" data-index="6"><span>07</span>Karaoke Lyrics</div>
+              </div>
+            </div>
           </div>
-          <span>Home &amp; Personalized Mix</span>
-        </div>
-        <div class="shot-card liquid-glass">
-          <div class="shot-screen">
-            <img src="assets/screenshots/02-now-playing.jpg" alt="Now Playing" loading="lazy" />
-          </div>
-          <span>Now Playing</span>
-        </div>
-        <div class="shot-card liquid-glass">
-          <div class="shot-screen">
-            <img src="assets/screenshots/03-up-next.jpg" alt="Up Next Radio Queue" loading="lazy" />
-          </div>
-          <span>Up Next Radio</span>
-        </div>
-        <div class="shot-card liquid-glass">
-          <div class="shot-screen">
-            <img src="assets/screenshots/04-search-history.jpg" alt="Recent Searches" loading="lazy" />
-          </div>
-          <span>Recent Searches</span>
-        </div>
-        <div class="shot-card liquid-glass">
-          <div class="shot-screen">
-            <img src="assets/screenshots/05-settings.jpg" alt="Liquid Glass Settings" loading="lazy" />
-          </div>
-          <span>Liquid Glass Settings</span>
-        </div>
-        <div class="shot-card liquid-glass">
-          <div class="shot-screen">
-            <img src="assets/screenshots/06-dynamic-island.jpg" alt="Dynamic Island Live Capsule" loading="lazy" />
-          </div>
-          <span>Dynamic Island Capsule</span>
-        </div>
-        <div class="shot-card liquid-glass">
-          <div class="shot-screen">
-            <img src="assets/screenshots/07-lyrics.jpg" alt="Synced Karaoke Lyrics" loading="lazy" />
-          </div>
-          <span>Lyrics</span>
         </div>
       </div>
     </div>
@@ -440,6 +418,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=2.2.1-realui"></script>
+  <script src="script.js?v=2.3.0-sticky"></script>
 </body>
 </html>
