@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MicX — X - Developers</title>
+  <meta name="description" content="MicX by X - Developers. Control your external microphone and Bluetooth earbuds separately on Android with Anti-Hijack Lock, VoIP mode, and live mic monitoring." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/micx-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2.7.0-micx" />
+</head>
+<body>
+  <!-- Floating Liquid Glass Navbar -->
+  <div class="navbar-wrap">
+    <nav class="navbar">
+      <a href="index.html" class="brand">
+        <img src="assets/icons/x-developers-logo.png" alt="X - Developers Logo" />
+        <span>X - Developers</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">MusicX</a>
+        <a href="#features">Features</a>
+        <a href="#modes">Modes</a>
+        <a href="#install">Install</a>
+      </div>
+      <div class="nav-actions">
+        <a href="downloads/MicX_v1.0.0_Release.apk" download="MicX_v1.0.0_Release.apk" class="nav-cta">Download</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="micx-hero-badge">
+          <img src="assets/icons/micx-icon.svg" alt="MicX Icon" width="24" height="24" />
+          <span>MicX &bull; v1.0.0</span>
+        </div>
+        <h1>Your Mic.<br />Your Earbuds.</h1>
+        <p class="lead">
+          Use external USB-C, 3.5mm, or wireless receiver mics together with Bluetooth earbuds—without Android forcing your earbuds into low-quality call mode.
+        </p>
+        <div class="cta-group">
+          <a class="btn btn-primary" href="downloads/MicX_v1.0.0_Release.apk" download="MicX_v1.0.0_Release.apk">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download MicX APK</span>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/xdeveloperslk/MicX" target="_blank" rel="noopener">
+            <span>GitHub Source</span>
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span>Android 8.0+ (API 26+)</span>
+          <span>&bull;</span>
+          <span>~924 KB Package</span>
+          <span>&bull;</span>
+          <span>100% Free &amp; Open Source</span>
+        </div>
+      </div>
+
+      <!-- Interactive MicX UI Preview Frame -->
+      <div class="hero-visual">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="mx-preview" id="mxPreview" aria-label="MicX UI Preview">
+              <div class="mx-top">
+                <div class="mx-app-brand">
+                  <span class="mx-logo-dot"></span>
+                  <span>MicX</span>
+                </div>
+                <div class="mx-top-actions">
+                  <button type="button" class="mx-pill-icon" id="mxThemeToggle" aria-label="Toggle preview theme" title="Toggle Dark Ash / Light">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="mx-card mx-lock-card">
+                <div class="mx-row">
+                  <div>
+                    <div class="mx-card-title" id="mxLockTitle">Routing Lock Active</div>
+                    <div class="mx-card-sub" id="mxLockSub">USB Mic &rarr; BT Stereo (A2DP)</div>
+                  </div>
+                  <button type="button" class="mx-switch active" id="mxLockSwitch" aria-label="Toggle routing lock">
+                    <span></span>
+                  </button>
+                </div>
+                <div class="mx-seg" role="tablist" aria-label="Routing mode">
+                  <button type="button" class="mx-seg-btn active" data-mode="anti-hijack">Anti-Hijack</button>
+                  <button type="button" class="mx-seg-btn" data-mode="voip">Call / VoIP</button>
+                </div>
+              </div>
+
+              <div class="mx-card">
+                <div class="mx-section-label">MICROPHONE</div>
+                <button type="button" class="mx-device active" data-in="USB-C Mic">
+                  <span>USB-C Wireless Mic</span>
+                  <small>USB / External</small>
+                </button>
+                <button type="button" class="mx-device" data-in="3.5mm Mic">
+                  <span>3.5mm Wired Headset</span>
+                  <small>3.5mm Wired</small>
+                </button>
+                <button type="button" class="mx-device" data-in="Phone Mic">
+                  <span>Phone Built-in Mic</span>
+                  <small>Built-in</small>
+                </button>
+              </div>
+
+              <div class="mx-card">
+                <div class="mx-section-label">EARBUDS / OUTPUT</div>
+                <button type="button" class="mx-device active" data-out="BT Stereo (A2DP)">
+                  <span>Bluetooth Earbuds</span>
+                  <small>BT Stereo (A2DP)</small>
+                </button>
+              </div>
+
+              <div class="mx-card">
+                <div class="mx-row">
+                  <div>
+                    <div class="mx-card-title">Live Mic Test</div>
+                    <div class="mx-card-sub" id="mxDbLabel">Idle</div>
+                  </div>
+                  <button type="button" class="mx-action-pill" id="mxTestBtn">Test Mic</button>
+                </div>
+                <div class="mx-meter"><div class="mx-meter-fill" id="mxMeterFill"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-hint">TAP CONTROLS TO PREVIEW MICX</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Key Features -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Engineered for Audio</div>
+        <h2>Full control over input &amp; output.</h2>
+        <p>Built with Kotlin, Jetpack Compose, and low-latency Android audio APIs in pure Liquid Glass.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card liquid-glass">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          </div>
+          <h3>Real-Time Device Scanner</h3>
+          <p>Automatically detects USB-C / wireless receiver mics, 3.5mm wired mics, Bluetooth LE Audio, A2DP earbuds, and built-in mics with hot-plug recovery.</p>
+        </div>
+
+        <div class="feature-card liquid-glass">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3>Anti-Hijack Routing Lock</h3>
+          <p>Foreground service keeps earbuds on high-quality A2DP stereo while blocking automatic Bluetooth SCO earbud mic takeovers.</p>
+        </div>
+
+        <div class="feature-card liquid-glass">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/></svg>
+          </div>
+          <h3>Call / VoIP Lock Mode</h3>
+          <p>Uses Android 12+ <code>setCommunicationDevice()</code> and <code>MODE_IN_COMMUNICATION</code> to resist WhatsApp, Meet, and call overrides.</p>
+        </div>
+
+        <div class="feature-card liquid-glass">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Live Mic Test &amp; VU Meter</h3>
+          <p>Multi-sample-rate (48kHz / 44.1kHz / 16kHz) smoothed dBFS level meter so you can tap your external mic and verify capture instantly.</p>
+        </div>
+
+        <div class="feature-card liquid-glass">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          </div>
+          <h3>Earbud Passthrough</h3>
+          <p>Stream your selected microphone live to your selected earbuds with adjustable monitor gain (0.5x&ndash;3.0x) and zero background hiss when off.</p>
+        </div>
+
+        <div class="feature-card liquid-glass">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 0 0 0 20 10 10 0 0 0 0-20z"/></svg>
+          </div>
+          <h3>Pure Liquid Glass UI</h3>
+          <p>Instant top-bar Dark Ash &amp; Light Alabaster toggle, concentric corner radii, adaptive Material You icon, and full edge-to-edge gesture bar insets.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Routing Modes Comparison -->
+  <section id="modes">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Routing Modes</div>
+        <h2>Two ways to lock your audio.</h2>
+        <p>Switch instantly inside the Routing Lock card depending on what you are recording or calling.</p>
+      </div>
+
+      <div class="editions-grid">
+        <div class="edition-card liquid-glass recommended">
+          <div>
+            <span class="rec-tag">Recommended for External Mics</span>
+            <h3>Anti-Hijack Mode</h3>
+            <div class="pkg-code">Media &bull; Camera &bull; Recording Apps</div>
+            <p style="color: var(--text-secondary); font-size: 0.93rem;">
+              Keeps your phone in normal media mode so Bluetooth earbuds remain on high-quality A2DP stereo while blocking automatic earbud mic (SCO) takeovers.
+            </p>
+            <ul class="edition-list">
+              <li><span class="check-dot">&#10003;</span><span>Best for USB-C, wireless receiver (Boya, Rode, DJI), &amp; 3.5mm mics</span></li>
+              <li><span class="check-dot">&#10003;</span><span>Debounced hijack detection with live blocked counter</span></li>
+              <li><span class="check-dot">&#10003;</span><span>Android 14+ safe foreground service &amp; persistent notification</span></li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" style="justify-content: center;" href="downloads/MicX_v1.0.0_Release.apk" download="MicX_v1.0.0_Release.apk">
+            Download MicX v1.0.0
+          </a>
+        </div>
+
+        <div class="edition-card liquid-glass">
+          <div>
+            <span class="rec-tag">For Calls &amp; VoIP Apps</span>
+            <h3>Call / VoIP Lock</h3>
+            <div class="pkg-code">WhatsApp &bull; Meet &bull; Voice Calls</div>
+            <p style="color: var(--text-secondary); font-size: 0.93rem;">
+              Applies <code>MODE_IN_COMMUNICATION</code> and sets your preferred communication device on Android 12+ to resist aggressive VoIP app routing overrides.
+            </p>
+            <ul class="edition-list">
+              <li><span class="check-dot">&#10003;</span><span>Enforces preferred device across call state changes</span></li>
+              <li><span class="check-dot">&#10003;</span><span>1-tap shortcut to Bluetooth Settings for stubborn apps</span></li>
+              <li><span class="check-dot">&#10003;</span><span>Pro tip: Disable &ldquo;Calls&rdquo; on earbuds in BT Settings to permanently lock A2DP</span></li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" style="justify-content: center;" href="https://github.com/xdeveloperslk/MicX/releases/tag/v1.0.0" target="_blank" rel="noopener">
+            View v1.0.0 Release Notes
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Installation Guide -->
+  <section id="install">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Quick Setup</div>
+        <h2>Up and running in 20 seconds.</h2>
+        <p>Lightweight ~924 KB R8-optimized APK with zero ads, zero tracking, and zero accounts.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card liquid-glass">
+          <div class="step-num">1</div>
+          <h4>Download APK</h4>
+          <p>Tap <strong>Download MicX APK</strong> above to save <code>MicX_v1.0.0_Release.apk</code> to your Android phone.</p>
+        </div>
+        <div class="step-card liquid-glass">
+          <div class="step-num">2</div>
+          <h4>Install App</h4>
+          <p>Open the APK from your browser or Files app. Allow <em>Install unknown apps</em> once if prompted.</p>
+        </div>
+        <div class="step-card liquid-glass">
+          <div class="step-num">3</div>
+          <h4>Select Devices</h4>
+          <p>Connect your mic and earbuds, open MicX, pick your preferred <strong>Microphone</strong> and <strong>Output</strong>, and grant permissions.</p>
+        </div>
+        <div class="step-card liquid-glass">
+          <div class="step-num">4</div>
+          <h4>Lock &amp; Test</h4>
+          <p>Enable <strong>Routing Lock</strong>, then tap <strong>Test Mic</strong> to verify your external mic level live in the VU meter.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <img src="assets/icons/x-developers-logo.png" alt="X - Developers" width="24" height="24" style="object-fit: contain; filter: drop-shadow(0 1px 2px rgba(15, 18, 30, 0.16));" />
+        <span><strong>MicX</strong> by X - Developers &bull; Release v1.0.0 &bull; Free Software</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">MusicX</a>
+        <a href="https://github.com/xdeveloperslk/MicX" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/xdeveloperslk/MicX/releases/tag/v1.0.0" target="_blank" rel="noopener">Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const preview = document.getElementById("mxPreview");
+      const themeBtn = document.getElementById("mxThemeToggle");
+      const lockSwitch = document.getElementById("mxLockSwitch");
+      const lockTitle = document.getElementById("mxLockTitle");
+      const lockSub = document.getElementById("mxLockSub");
+      const segBtns = document.querySelectorAll(".mx-seg-btn");
+      const inBtns = document.querySelectorAll(".mx-device[data-in]");
+      const testBtn = document.getElementById("mxTestBtn");
+      const dbLabel = document.getElementById("mxDbLabel");
+      const meterFill = document.getElementById("mxMeterFill");
+
+      let locked = true;
+      let selectedIn = "USB-C Mic";
+      let testing = false;
+      let meterTimer = null;
+
+      function updateLockLabel() {
+        lockTitle.textContent = locked ? "Routing Lock Active" : "Routing Lock Off";
+        lockSub.textContent = locked ? `${selectedIn} -> BT Stereo (A2DP)` : "Tap switch to lock audio route";
+      }
+
+      if (themeBtn && preview) {
+        themeBtn.addEventListener("click", () => {
+          preview.classList.toggle("light");
+        });
+      }
+      if (lockSwitch) {
+        lockSwitch.addEventListener("click", () => {
+          locked = !locked;
+          lockSwitch.classList.toggle("active", locked);
+          updateLockLabel();
+        });
+      }
+      segBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          segBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
+      inBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          inBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedIn = btn.getAttribute("data-in") || "USB-C Mic";
+          updateLockLabel();
+        });
+      });
+      if (testBtn) {
+        testBtn.addEventListener("click", () => {
+          testing = !testing;
+          testBtn.textContent = testing ? "Stop Test" : "Test Mic";
+          testBtn.classList.toggle("active", testing);
+          if (testing) {
+            meterTimer = setInterval(() => {
+              const pct = Math.round(28 + Math.random() * 58);
+              const db = Math.round(-60 + (pct / 100) * 52);
+              meterFill.style.width = `${pct}%`;
+              dbLabel.textContent = `${db} dBFS`;
+            }, 140);
+          } else {
+            clearInterval(meterTimer);
+            meterFill.style.width = "0%";
+            dbLabel.textContent = "Idle";
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -503,7 +503,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 4. Scroll-Reveal Animations (makes the page animate smoothly as you scroll)
   const revealTargets = document.querySelectorAll(
-    ".section-head, .feature-card, .shot-card, .edition-card, .table-card, .step-card, .micx-card, .download-stats"
+    ".section-head, .feature-card, .shot-card, .edition-card, .table-card, .step-card, .download-stats"
   );
   revealTargets.forEach((el, idx) => {
     el.classList.add("reveal");
